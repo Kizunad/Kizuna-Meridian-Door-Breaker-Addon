@@ -354,7 +354,7 @@ definitions {
     weapon_strike {
       shape: SINGLE_TARGET distance { value: 3 unit: METER }
       angle { value: 60 unit: DEGREE } facing_offset { value: 0 unit: DEGREE }
-      multiplier { value: 2.5 unit: RATIO } maximum_targets: 1 cast_target_limit: 1
+      multiplier { value: 2 unit: RATIO } maximum_targets: 1 cast_target_limit: 1
       knockback { value: 0 unit: RATIO } can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO }
       break_shield: false last_strike: true durability_base: 3
       shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "cleave"
@@ -1101,7 +1101,7 @@ definitions {
     at_millis: 2900
     weapon_strike {
       shape: SECTOR distance { value: 4 unit: METER } angle { value: 90 unit: DEGREE }
-      facing_offset { value: 0 unit: DEGREE } multiplier { value: 2.5 unit: RATIO }
+      facing_offset { value: 0 unit: DEGREE } multiplier { value: 2 unit: RATIO }
       maximum_targets: 6 cast_target_limit: 6 knockback { value: 0 unit: RATIO }
       can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO } break_shield: false
       last_strike: true durability_base: 8 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "finale"

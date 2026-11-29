@@ -45,7 +45,7 @@ public final class DoorBreakerCatalogTest {
     private static final List<Double> KNOCK_MULTIPLIERS = List.of(0.3, 0.3, 0.9);
     private static final double KNOCK_TOTAL_MULTIPLIER = 1.5;
     private static final List<Long> FINALE_HITS = List.of(1200L, 2900L);
-    private static final List<Double> FINALE_MULTIPLIERS = List.of(0.8, 2.5);
+    private static final List<Double> FINALE_MULTIPLIERS = List.of(0.8, 2.0);
     private static final List<Double> FINALE_DISTANCES = List.of(2.5, 4.0);
     private static final List<Double> FINALE_ANGLES = List.of(60.0, 90.0);
     private static final List<Integer> FINALE_MAXIMUM_TARGETS = List.of(3, 6);

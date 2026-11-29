@@ -12,17 +12,18 @@ public final class DoorBreakerFinaleGameTest {
     private static final long CLEAVE_MILLIS = 2900;
     private static final long INTERRUPT_MILLIS = 1400;
     private static final double SWING_MULTIPLIER = 0.8;
-    private static final double CLEAVE_MULTIPLIER = 2.5;
+    private static final double CLEAVE_MULTIPLIER = 2.0;
     private static final double RATIO_TOLERANCE = 0.001;
     private static final float NEAR_DISTANCE = 2;
-    private static final float FAR_DISTANCE = 3;
+    /** 前荡轻击出手 2.5 米、落地重劈 4 米，各加铁斧长 0.7 米：4 格在两刀之间。 */
+    private static final float FAR_DISTANCE = 4;
     private static final double NO_LOSS = 0;
     private static final long SETTLE_TICKS = 3;
     private static final int TEST_TICKS = 120;
 
     @GameTest(maxTicks = TEST_TICKS)
     public void swingHitsOnlyTheNearTargetBeforeTheLandingCleave(GameTestHelper context) {
-        // 前荡轻击只够到身前 2 格，落地重劈再砍身前目标并够到 3 格外的目标。
+        // 前荡轻击只够到身前 2 格，落地重劈再砍身前目标并够到 4 格外的目标。
         FinaleRun run = FinaleRun.start(context, NEAR_DISTANCE, FAR_DISTANCE);
         long afterSwing = run.tickAt(SWING_MILLIS) + 1;
         long afterCleave = run.tickAt(CLEAVE_MILLIS) + SETTLE_TICKS;
@@ -31,7 +32,7 @@ public final class DoorBreakerFinaleGameTest {
             if (tick == afterSwing) {
                 double ratio = run.swingDose() / run.cleaveDose();
                 context.assertTrue(Math.abs(ratio - SWING_MULTIPLIER / CLEAVE_MULTIPLIER) < RATIO_TOLERANCE,
-                        "两刀剂量比不是 0.8 : 2.5：" + ratio);
+                        "两刀剂量比不是 " + SWING_MULTIPLIER + " : " + CLEAVE_MULTIPLIER + "：" + ratio);
                 run.assertLosses(context, run.swingDose(), NO_LOSS, "前荡轻击后");
             }
             if (tick == afterCleave) {
