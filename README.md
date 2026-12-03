@@ -10,10 +10,13 @@
 
 ## 构建
 
-本地相邻工作区提供 Framework、Technique、Human 与 Damage 依赖：`settings.gradle` 应用 Framework 的 `scripts/workspace.gradle`，按装配清单以源码组合框架、功法库与 Human，版本取版本目录 `libs`；单个仓库可用 `-Pkizuna.dir.<清单 id>` 改指。运行完整检查：
+不需要维护者用的 kz 脚本。装好 JDK 25，把 [Kizuna-Meridian-Mod-Framework](https://github.com/Kizunad/Kizuna-Meridian-Mod-Framework) 和本仓克隆到同一个目录，在本仓目录运行：
 
 ```sh
-bash "gradlew" test build :gametest:runGametest
+python3 ../Kizuna-Meridian-Mod-Framework/scripts/siblings.py
+./gradlew test
 ```
+
+`siblings.py` 克隆缺的兄弟仓，并编好编译时要读的别的仓 JAR。GameTest、客户端验收和提 PR 的约定见[参与开发](https://github.com/Kizunad/Kizuna-Meridian-Mod-Framework/blob/main/CONTRIBUTING.md)。
 
 正式包通过 Fabric 元数据的清单声明，由功法库在服务端启动时发现、解析并合并校验。
