@@ -44,7 +44,7 @@ def main() -> int:
         if metadata.get("entrypoints") or metadata.get("mixins"):
             failures.append("fabric.mod.json: 正式数据包不得声明入口或 mixin")
         dependencies = metadata.get("depends", {})
-        for dependency in ("meridian_technique", "meridian_vanilla_damage", "meridian_human_host"):
+        for dependency in ("meridian_technique", "meridian_vanilla_damage", "meridian_human_host", "meridian_progression"):
             if dependency not in dependencies:
                 failures.append(f"fabric.mod.json: 缺少硬依赖 {dependency}")
         declared = metadata.get("custom", {}).get("meridian_technique:catalogs")

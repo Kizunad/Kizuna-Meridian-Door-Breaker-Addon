@@ -10,7 +10,7 @@
 清单直接编码 `TechniqueCatalog`，`schema_version: 1` 同时表达清单格式版本。
 `verification/` 使用功法库的清单解析器并调用 `TechniqueRegistry.load(...)`，仅用于校验，不会进入正式 JAR。
 
-本仓正式元数据硬依赖功法库、`meridian_vanilla_damage` 和 `meridian_human_host`。目录绑定 `human:adult@1`
+本仓正式元数据硬依赖功法库、`meridian_vanilla_damage`、`meridian_human_host` 和 `meridian_progression`（进度成就挂在它下面）。目录绑定 `human:adult@1`
 的手经、臂肌与腿肌标签；整合服还需安装兼容版本的 Framework。
 功法库从 Human 服务端 JAR 已导出的 `META-INF/kizuna_meridian/addons/human.pb` 建立模板校验上下文，
 不调用 Human 的 Java 内容构造器，也不要求本仓提供入口。缺少资源、版本不兼容或与其他目录身份冲突均中止启动。
