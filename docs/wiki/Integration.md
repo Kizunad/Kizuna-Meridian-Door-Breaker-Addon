@@ -135,6 +135,16 @@ BlockItem 清单并把清单写到 `gametest/build/block-items.json`。新增模
 撞门承掩门 200 ms，横扫承叩门 200 ms，万门一斩承破门或连门 600 ms。各式第一个非 0 ms 的声音都晚于这些时刻，
 所以连招里只省掉起手声。
 
+## 功法谱里的立体示范
+
+学会的卷在功法谱里，每式简介下面多一行「示范」，点开是一小段会动的画面：假人把这一式使一遍，标出按哪个键、什么时候出手、够得着多远。本包有示范的式：连门（`chain`）、破门（`cleave`）、掩门（`close`）、万门一斩（`finale`）、破盾（`hook`）、叩门（`knock`）、撞门（`ram`）、横扫（`sweep`）。
+
+- 数据在 `assets/meridian_door_breaker/scene_demos/technique/<式名>.json`，每步的字是语言文件里的 `demo.meridian_door_breaker.<式名>.*`，中英文各一份；格式见界面框架 wiki 的 Scene-Demos。
+- 按键写 `$technique_key`，键下面的字写 `$technique_slot`：功法谱放的时候换成这一式所在槽位的键和「第 N 槽」，没装进槽时只写「这一式的槽位」。步骤文字里的 `%s` 也按同样的说法填。
+- 出手时刻、距离、冷却是照 `technique_catalog.txtpb` 写的。改了目录里这些数，示范里的时刻和文字要跟着改。
+- 假人的动作用 `player_animation` 驱动，播 Kizuna Players Animation 里这一式的动作。
+- 本包不依赖界面框架和功法谱；没装它们时这些文件没人读，不影响别的。
+
 ## 当前限制
 
 清单与其他模组的清单、编程式目录共同合并校验。书卷和式的定义不会按加载顺序覆盖。

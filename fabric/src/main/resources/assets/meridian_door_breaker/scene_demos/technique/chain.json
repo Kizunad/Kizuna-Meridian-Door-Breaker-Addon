@@ -1,0 +1,324 @@
+{
+  "title": "technique.meridian_door_breaker.chain",
+  "camera": {
+    "yaw": 18,
+    "pitch": 12,
+    "zoom": 1.2,
+    "focus": [
+      3.25,
+      1.55,
+      1.5
+    ]
+  },
+  "blocks": [
+    {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        4,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        4,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        4,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        5,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        5,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        5,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    }
+  ],
+  "actors": [
+    {
+      "id": "hero",
+      "type": "player",
+      "at": [
+        2.0,
+        1,
+        1.5
+      ],
+      "yaw": -90,
+      "main_hand": "minecraft:iron_axe"
+    },
+    {
+      "id": "target",
+      "type": "minecraft:armor_stand",
+      "at": [
+        4.2,
+        1,
+        1.5
+      ],
+      "yaw": 90
+    }
+  ],
+  "steps": [
+    {
+      "text": "demo.meridian_door_breaker.chain.stance",
+      "ticks": 30,
+      "actions": [
+        {
+          "do": "key",
+          "key": "key.meridian_combat.stance",
+          "label": "key.meridian_combat.stance",
+          "press_at": 0.5
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "door_breaker_chain",
+          "progress": [
+            0,
+            0
+          ],
+          "from": 0.5
+        }
+      ]
+    },
+    {
+      "text": "demo.meridian_door_breaker.chain.press",
+      "ticks": 160,
+      "actions": [
+        {
+          "do": "key",
+          "key": "$technique_key",
+          "label": "$technique_slot",
+          "press_at": 0.062
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "door_breaker_chain",
+          "progress": [
+            0,
+            0.924
+          ],
+          "from": 0.062,
+          "to": 0.9
+        },
+        {
+          "do": "highlight",
+          "box": [
+            4,
+            1,
+            1,
+            4,
+            2,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_door_breaker.chain.label.hit1",
+          "from": 0.181,
+          "to": 0.369
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            3.95,
+            2.25,
+            1.5
+          ],
+          "spread": [
+            0.15,
+            0.15,
+            0.15
+          ],
+          "count": 8,
+          "from": 0.181,
+          "to": 0.201
+        },
+        {
+          "do": "highlight",
+          "box": [
+            4,
+            1,
+            1,
+            4,
+            2,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_door_breaker.chain.label.hit2",
+          "from": 0.369,
+          "to": 0.594
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            3.95,
+            2.25,
+            1.5
+          ],
+          "spread": [
+            0.15,
+            0.15,
+            0.15
+          ],
+          "count": 8,
+          "from": 0.369,
+          "to": 0.389
+        },
+        {
+          "do": "highlight",
+          "box": [
+            4,
+            1,
+            1,
+            4,
+            2,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_door_breaker.chain.label.hit3",
+          "from": 0.594,
+          "to": 0.65
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            3.95,
+            2.25,
+            1.5
+          ],
+          "spread": [
+            0.15,
+            0.15,
+            0.15
+          ],
+          "count": 8,
+          "from": 0.594,
+          "to": 0.614
+        }
+      ],
+      "detail": "demo.meridian_door_breaker.chain.press.detail"
+    },
+    {
+      "text": "demo.meridian_door_breaker.chain.reach",
+      "ticks": 50,
+      "actions": [
+        {
+          "do": "highlight",
+          "box": [
+            2,
+            1,
+            1,
+            5,
+            1,
+            1
+          ],
+          "tone": "place",
+          "label": "demo.meridian_door_breaker.chain.label.reach"
+        }
+      ],
+      "detail": "demo.meridian_door_breaker.chain.reach.detail"
+    }
+  ]
+}
