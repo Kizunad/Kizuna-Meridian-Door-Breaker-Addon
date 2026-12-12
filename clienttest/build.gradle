@@ -36,7 +36,7 @@ loom {
             vmArg '-Dfabric.client.gametest.modid=meridian_door_breaker_clienttest'
             // -PclienttestEveryTick：每个场景一 tick 拍一张，用来合成视频；不带就是每式十来张的对照图。
             vmArg "-Dmeridian.doorbreaker.clienttest.everyTick=${providers.gradleProperty('clienttestEveryTick').isPresent()}"
-            // -PclienttestScenes=feel：只拍打击反馈那几段（溅血、风痕），镜头在侧面。
+            // -PclienttestScenes=feel：只拍打击反馈那几段（溅血、风痕），镜头在侧面；timing：只拍叩门截击、掩门加重。
             vmArg "-Dmeridian.doorbreaker.clienttest.scenes=${providers.gradleProperty('clienttestScenes').getOrElse('motion')}"
             programArgs '--width', '1280', '--height', '960'
             // 离线玩家名决定原版默认皮肤：Player991 是 classic 宽臂。
@@ -51,5 +51,21 @@ tasks.named('runClientGametest') {
         def runDirectory = file(providers.gradleProperty('clienttestRunDir').getOrElse('build/clienttest'))
         runDirectory.mkdirs()
         new File(runDirectory, 'options.txt').text = 'onboardAccessibility:false\nlang:zh_cn\n'
+        // 时机实拍要看卫道士为什么出这一式：照类人大脑随包的默认配置原样写一份，只打开决策日志。
+        // 缺表不会补，所以不能只写一两个键；找不到类人 JAR 就不开日志照拍。
+        if (providers.gradleProperty('clienttestScenes').getOrElse('motion') == 'timing') {
+            def humanoidJar = kizunaWorkspace.artifact('humanoid-threatening', 'server', false)
+            if (humanoidJar.isFile()) {
+                def brainDefaults = new java.util.zip.ZipFile(humanoidJar).withCloseable { zip ->
+                    zip.getInputStream(zip.getEntry('meridian-humanoid-brain.toml')).getText('UTF-8')
+                }
+                def configDirectory = new File(runDirectory, 'config')
+                configDirectory.mkdirs()
+                new File(configDirectory, 'meridian-humanoid-brain.toml').text =
+                        brainDefaults.replaceFirst(/(?m)^log_decisions = false/, 'log_decisions = true')
+            } else {
+                logger.warn("找不到 ${humanoidJar}，这次不开类人决策日志")
+            }
+        }
     }
 }

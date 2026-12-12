@@ -49,11 +49,11 @@ import org.lwjgl.glfw.GLFW;
 public final class DoorBreakerMotionClientTest implements FabricClientGameTest {
     private static final int WINDOW_WIDTH = 1280;
     private static final int WINDOW_HEIGHT = 960;
-    private static final String PREFIX = "meridian_door_breaker:";
+    static final String PREFIX = "meridian_door_breaker:";
     private static final List<String> VOLUMES = List.of(PREFIX + "upper", PREFIX + "middle", PREFIX + "lower");
     /** 能单独起手的四式；万门一斩只能承接，另拍。 */
     private static final List<String> SOLO_MOVES = List.of("hook", "sweep", "close", "chain");
-    private static final String TRUE_QI = "true_qi";
+    static final String TRUE_QI = "true_qi";
     private static final int PLAYER_QI = 300;
     private static final int QI_DENSITY = 1;
     private static final long MILLIS_PER_TICK = 50;
@@ -66,7 +66,7 @@ public final class DoorBreakerMotionClientTest implements FabricClientGameTest {
     /** 逐 tick 连拍时每走一格等这么多客户端 tick，让这一格的包都到了再拍。 */
     private static final int STEP_SETTLE_TICKS = 2;
     /** 一式收势结束后再等这么久，冷却和 PA 的停播都过了再起下一式。 */
-    private static final int BETWEEN_MOVES_TICKS = 30;
+    static final int BETWEEN_MOVES_TICKS = 30;
     /** 承接窗口从前式收势的一半开；多等两 tick 再按，稳在窗口里。 */
     private static final double FOLLOW_UP_RECOVERY_RATIO = 0.5;
     private static final int FOLLOW_UP_MARGIN_TICKS = 2;
@@ -77,22 +77,25 @@ public final class DoorBreakerMotionClientTest implements FabricClientGameTest {
     private static final double STAGGER_SPEED = 0.4;
     /** 僵直开始后第几 tick 各拍一张：一顿、松下、愣住；第 8 到 14 tick 逐 tick 拍，看结束时是不是淡回去的。 */
     private static final List<Integer> STAGGER_SHOT_TICKS = List.of(1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 16, 20, 26);
-    private static final Vec3 PLAYER_FEET = new Vec3(0.5, 0, 0.5);
+    static final Vec3 PLAYER_FEET = new Vec3(0.5, 0, 0.5);
     private static final Vec3 SOUTH = new Vec3(0.5, 1.62, 8.5);
     private static final Vec3 MOB_FEET = new Vec3(0.5, 0, 6.5);
     private static final Vec3 MOB_VIEWER_FEET = new Vec3(3.5, 0, 3.0);
     private static final Vec3 MOB_VIEW = new Vec3(0.5, 1.2, 6.5);
-    private static final AABB MOB_BOX = new AABB(-1, -1, -1, 1, 2, 1);
-    private static final float FACING_NORTH = 180;
+    static final AABB MOB_BOX = new AABB(-1, -1, -1, 1, 2, 1);
+    static final float FACING_NORTH = 180;
     /** -PclienttestScenes=feel：只拍打击反馈那几段（劈卫道士、打尸壳、打骷髅和铁傀儡），镜头架在侧面。 */
     private static final boolean FEEL_SCENES =
             "feel".equals(System.getProperty("meridian.doorbreaker.clienttest.scenes"));
+    /** -PclienttestScenes=timing：叩门截击、掩门加重，和一只自己会截击的卫道士。 */
+    private static final boolean TIMING_SCENES =
+            "timing".equals(System.getProperty("meridian.doorbreaker.clienttest.scenes"));
     private static final List<String> PEDDLER_VOLUMES =
             List.of("meridian_peddler:road", "meridian_peddler:ambush", "meridian_peddler:journey");
-    private static final Vec3 SIDE_CAMERA = new Vec3(4.6, 1.5, 1.6);
-    private static final double CAMERA_EYE = 1.62;
+    static final Vec3 SIDE_CAMERA = new Vec3(4.6, 1.5, 1.6);
+    static final double CAMERA_EYE = 1.62;
     /** 镜头朝西看，每往前一格低这么多。 */
-    private static final double CAMERA_DROP = -0.07;
+    static final double CAMERA_DROP = -0.07;
     private static final String STRIKER_NAME = "Striker";
     private static final String SOUND_RECORD = "sounds.tsv";
     /** 连拍时听到的每一声：场景、第几张、声音文件、音量、音高、离镜头几格。 */
@@ -100,7 +103,7 @@ public final class DoorBreakerMotionClientTest implements FabricClientGameTest {
     /** 正在拍的场景和张数，没在拍时是空串。 */
     private static volatile String filming = "";
     /** 打击反馈那几段里出手的假玩家。 */
-    private static ServerPlayer striker;
+    static ServerPlayer striker;
     private static final double WEAPON_REACH = 2.0;
     private static final double LIMB_REACH = 1.5;
     private static final int PUNCH_FILM_TICKS = 34;
@@ -139,6 +142,11 @@ public final class DoorBreakerMotionClientTest implements FabricClientGameTest {
             Stage stage = Stage.prepare(context, world);
             if (FEEL_SCENES) {
                 feelScenes(stage);
+                return;
+            }
+            if (TIMING_SCENES) {
+                enterStriker(stage);
+                DoorBreakerTimingFilm.run(stage);
                 return;
             }
             if (FLOW_SCENES) {
@@ -181,6 +189,27 @@ public final class DoorBreakerMotionClientTest implements FabricClientGameTest {
     private static void feelScenes(Stage stage) {
         // 打击反馈的几段。原版在镜头不在本机玩家身上时不画本机玩家，所以出手的是另一个玩家：
         // 功法库测试夹具里的假玩家，走正式进服入口，在客户端眼里就是别的真玩家。本机玩家当旁观者，站在侧面看。
+        enterStriker(stage);
+        PEDDLER_VOLUMES.forEach(volume -> stage.command("meridian technique learn " + STRIKER_NAME + " " + volume));
+        stage.listen(DoorBreakerMotionClientTest::heard);
+        target(stage, "minecraft:vindicator", WEAPON_REACH);
+        filmCast(stage, "feel_cleave_vindicator", PREFIX + "cleave");
+        target(stage, "minecraft:wither_skeleton", WEAPON_REACH);
+        filmCast(stage, "feel_knock_skeleton", PREFIX + "knock");
+        target(stage, "minecraft:iron_golem", WEAPON_REACH);
+        filmCast(stage, "feel_cleave_golem", PREFIX + "cleave");
+        stage.onServer(server -> striker.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY));
+        target(stage, "minecraft:husk", LIMB_REACH);
+        filmPunches(stage, "feel_punch_husk");
+        target(stage, "minecraft:husk", LIMB_REACH);
+        filmCast(stage, "feel_kick_husk", "meridian_peddler:roundhouse");
+        filmMobAttack(stage, "feel_mob_attack");
+        filmFirstPerson(stage, "feel_first_person");
+        stage.write(SOUND_RECORD, String.join("", HEARD));
+    }
+
+    private static void enterStriker(Stage stage) {
+        // 本机玩家退成旁观者架好镜头，假玩家进服、站到原点、拿斧子、学全三卷、开脉、升真炁。
         stage.command("gamemode spectator @a");
         Vec3 camera = stage.at(SIDE_CAMERA);
         stage.look(camera.subtract(0, CAMERA_EYE, 0), camera.add(-1, CAMERA_DROP, 0));
@@ -203,24 +232,8 @@ public final class DoorBreakerMotionClientTest implements FabricClientGameTest {
         });
         stage.settle();
         VOLUMES.forEach(volume -> stage.command("meridian technique learn " + STRIKER_NAME + " " + volume));
-        PEDDLER_VOLUMES.forEach(volume -> stage.command("meridian technique learn " + STRIKER_NAME + " " + volume));
         stage.command("meridian opening complete " + STRIKER_NAME + " all");
         stage.command("meridian body realm " + STRIKER_NAME + " " + TRUE_QI);
-        stage.listen(DoorBreakerMotionClientTest::heard);
-        target(stage, "minecraft:vindicator", WEAPON_REACH);
-        filmCast(stage, "feel_cleave_vindicator", PREFIX + "cleave");
-        target(stage, "minecraft:wither_skeleton", WEAPON_REACH);
-        filmCast(stage, "feel_knock_skeleton", PREFIX + "knock");
-        target(stage, "minecraft:iron_golem", WEAPON_REACH);
-        filmCast(stage, "feel_cleave_golem", PREFIX + "cleave");
-        stage.onServer(server -> striker.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY));
-        target(stage, "minecraft:husk", LIMB_REACH);
-        filmPunches(stage, "feel_punch_husk");
-        target(stage, "minecraft:husk", LIMB_REACH);
-        filmCast(stage, "feel_kick_husk", "meridian_peddler:roundhouse");
-        filmMobAttack(stage, "feel_mob_attack");
-        filmFirstPerson(stage, "feel_first_person");
-        stage.write(SOUND_RECORD, String.join("", HEARD));
     }
 
     private static void flowScenes(Stage stage) {
@@ -480,7 +493,7 @@ public final class DoorBreakerMotionClientTest implements FabricClientGameTest {
         stage.pause(BETWEEN_MOVES_TICKS);
     }
 
-    private static void refill(Stage stage) {
+    static void refill(Stage stage) {
         // 每式起手前把身体养好、疲劳清掉，再把全身内腔覆盖成密度 1 的真元：连着放几式不歇，身体会累到后面的式放到一半失败。
         stage.command("meridian body heal @a all");
         stage.command("meridian qi set @a " + PLAYER_QI + " all lumen " + QI_DENSITY);
@@ -581,7 +594,7 @@ public final class DoorBreakerMotionClientTest implements FabricClientGameTest {
         staggerShots(stage, "stagger_vindicator");
     }
 
-    private static void film(Stage stage, String scene, int firstFrame, int ticks) {
+    static void film(Stage stage, String scene, int firstFrame, int ticks) {
         // 游戏已经冻结：每次只放行一个 tick，等它的包到了再拍，所以一张正好是一个游戏 tick，截图多慢都不会错位。
         for (int frame = firstFrame + 1; frame <= firstFrame + ticks; frame++) {
             filming = String.format(Locale.ROOT, "%s\t%d", scene, frame);
@@ -630,8 +643,22 @@ public final class DoorBreakerMotionClientTest implements FabricClientGameTest {
         castId(caster, PREFIX + move, entry);
     }
 
-    private static void castId(LivingEntity caster, String technique, CastEntry entry) {
-        // 精确引用取生产注册表，身体从原版伤害桥读，与 GameTest 相同；承接要在请求里写明是承接。起手失败直接让本场失败。
+    static void castId(LivingEntity caster, String technique, CastEntry entry) {
+        // 起手失败直接让本场失败。
+        CastOutcome outcome = request(caster, technique, entry);
+        if (outcome.getFailure() != TechniqueFailure.TECHNIQUE_FAILURE_UNSPECIFIED) {
+            throw new AssertionError(technique + " 起手失败：" + outcome.getReason());
+        }
+    }
+
+    static boolean tryCast(LivingEntity caster, String technique) {
+        // 冷却中之类的失败不抛，交回起没起成手，由调用方下一 tick 再来。
+        return request(caster, technique, CastEntry.AUTO).getFailure()
+                == TechniqueFailure.TECHNIQUE_FAILURE_UNSPECIFIED;
+    }
+
+    private static CastOutcome request(LivingEntity caster, String technique, CastEntry entry) {
+        // 精确引用取生产注册表，身体从原版伤害桥读，与 GameTest 相同；承接要在请求里写明是承接。
         String move = technique.substring(technique.indexOf(':') + 1);
         var definition = TechniqueFabric.service().registry().findLatest(technique).orElseThrow();
         var reference = TechniqueReference.newBuilder()
@@ -644,10 +671,7 @@ public final class DoorBreakerMotionClientTest implements FabricClientGameTest {
                 .setTechnique(reference)
                 .setEntry(entry)
                 .build();
-        CastOutcome outcome = TechniqueFabric.service().cast(caster.getUUID(), request);
-        if (outcome.getFailure() != TechniqueFailure.TECHNIQUE_FAILURE_UNSPECIFIED) {
-            throw new AssertionError(move + " 起手失败：" + outcome.getReason());
-        }
+        return TechniqueFabric.service().cast(caster.getUUID(), request);
     }
 
     private static void stagger(LivingEntity target) {

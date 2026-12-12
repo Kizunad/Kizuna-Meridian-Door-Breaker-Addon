@@ -138,6 +138,13 @@ definitions {
     maximum_count: 6
     require_opened: true
   }
+  slots { id: "arm_muscles" module: TISSUE tags: "human:arm_muscle" minimum_count: 1 maximum_count: 6 }
+  body_scaling {
+    slot_ids: "arm_muscles"
+    ability: STRENGTH
+    minimum { value: 0.5 unit: RATIO }
+    maximum { value: 2 unit: RATIO }
+  }
   cost {
     qi {
       slot_id: "hand_meridians"
@@ -191,6 +198,7 @@ definitions {
       shield_cooldown_millis: 0
       shield_break_millis: 0
       dedup_group: "knock_1"
+      timing { kind: INTERCEPT stagger_millis: 400 }
     }
   }
   effects {
@@ -227,6 +235,7 @@ definitions {
       shield_cooldown_millis: 0
       shield_break_millis: 0
       dedup_group: "knock_2"
+      timing { kind: INTERCEPT stagger_millis: 400 }
     }
   }
   effects {
@@ -263,6 +272,7 @@ definitions {
       shield_cooldown_millis: 0
       shield_break_millis: 0
       dedup_group: "knock_3"
+      timing { kind: INTERCEPT stagger_millis: 400 }
     }
   }
   effects {
@@ -744,6 +754,13 @@ definitions {
     id: "leg_muscles" module: TISSUE tags: "human:leg_muscle"
     minimum_count: 6 maximum_count: 6
   }
+  slots { id: "arm_muscles" module: TISSUE tags: "human:arm_muscle" minimum_count: 1 maximum_count: 6 }
+  body_scaling {
+    slot_ids: "arm_muscles"
+    ability: STRENGTH
+    minimum { value: 0.5 unit: RATIO }
+    maximum { value: 2 unit: RATIO }
+  }
   cost {
     qi {
       slot_id: "hand_meridians"
@@ -797,7 +814,7 @@ definitions {
       facing_offset { value: 0 unit: DEGREE } multiplier { value: 1.8 unit: RATIO }
       maximum_targets: 1 cast_target_limit: 1 knockback { value: 0 unit: RATIO }
       can_two_hand: false two_hand_multiplier { value: 1 unit: RATIO } break_shield: false
-      last_strike: true durability_base: 2 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "close"
+      last_strike: true durability_base: 2 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "close" timing { kind: PUNISH punish_multiplier { value: 1.5 unit: RATIO } stagger_millis: 500 }
     }
   }
   effects {
