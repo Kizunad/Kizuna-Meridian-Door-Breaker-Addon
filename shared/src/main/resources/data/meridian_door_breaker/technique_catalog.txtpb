@@ -165,16 +165,9 @@ definitions {
     }
   }
   effects {
-    at_millis: 0
-    sound {
-      sound_id: "minecraft:item.armor.equip_leather" anchor: CASTER
-      volume { value: 0.5 unit: RATIO } pitch { value: 0.9 unit: RATIO }
-    }
-  }
-  effects {
     at_millis: 450
     sound {
-      sound_id: "minecraft:entity.player.attack.weak" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.knock" anchor: CASTER
       volume { value: 0.5 unit: RATIO } pitch { value: 0.8 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -211,7 +204,7 @@ definitions {
   effects {
     at_millis: 800
     sound {
-      sound_id: "minecraft:entity.player.attack.weak" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.knock" anchor: CASTER
       volume { value: 0.5 unit: RATIO } pitch { value: 0.8 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -248,7 +241,7 @@ definitions {
   effects {
     at_millis: 1250
     sound {
-      sound_id: "minecraft:entity.player.attack.weak" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.knock" anchor: CASTER
       volume { value: 0.6 unit: RATIO } pitch { value: 0.7 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -339,23 +332,9 @@ definitions {
     presentation { id: "meridian_door_breaker:door_breaker_cleave" duration: UNTIL_RECOVERY_END start_millis: 0 }
   }
   effects {
-    at_millis: 0
-    sound {
-      sound_id: "minecraft:item.armor.equip_leather" anchor: CASTER
-      volume { value: 0.6 unit: RATIO } pitch { value: 0.8 unit: RATIO }
-    }
-  }
-  effects {
-    at_millis: 450
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.5 unit: RATIO } pitch { value: 0.9 unit: RATIO }
-    }
-  }
-  effects {
     at_millis: 1600
     sound {
-      sound_id: "minecraft:entity.player.attack.sweep" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.cleave" anchor: CASTER
       volume { value: 0.8 unit: RATIO } pitch { value: 0.7 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -372,23 +351,9 @@ definitions {
   }
   effects {
     at_millis: 1600
-    sound {
-      sound_id: "minecraft:entity.player.attack.strong" anchor: TARGET
-      volume { value: 1 unit: RATIO } pitch { value: 0.8 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
-  effects {
-    at_millis: 1600
     break_blocks {
       forward_distance { value: 2 unit: METER } width { value: 1 unit: METER }
       block_tags: "meridian_door_breaker:breakable_doors" maximum_doors: 2
-    }
-  }
-  effects {
-    at_millis: 2900
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.4 unit: RATIO } pitch { value: 0.9 unit: RATIO }
     }
   }
   presentation {
@@ -443,18 +408,11 @@ definitions {
   phases { warmup_millis: 800 active_millis: 850 recovery_millis: 2600 interruptible_by_damage: false }
   cooldown_millis: 4000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_ram" duration: UNTIL_RECOVERY_END start_millis: 0 } }
-  effects {
-    at_millis: 0
-    sound {
-      sound_id: "minecraft:item.armor.equip_leather" anchor: CASTER
-      volume { value: 0.5 unit: RATIO } pitch { value: 0.8 unit: RATIO }
-    }
-  }
   effects { at_millis: 800 impulse { direction: TOWARD_TARGET speed { value: 3 unit: METERS_PER_SECOND } } }
   effects {
     at_millis: 800
     sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.ram" anchor: CASTER
       volume { value: 0.7 unit: RATIO } pitch { value: 0.8 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -462,7 +420,7 @@ definitions {
   effects {
     at_millis: 1050
     sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.ram" anchor: CASTER
       volume { value: 0.7 unit: RATIO } pitch { value: 0.85 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -470,7 +428,7 @@ definitions {
   effects {
     at_millis: 1300
     sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.ram" anchor: CASTER
       volume { value: 0.7 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -494,7 +452,7 @@ definitions {
   effects {
     at_millis: 2900
     sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.ram" anchor: CASTER
       volume { value: 0.4 unit: RATIO } pitch { value: 0.9 unit: RATIO }
     }
   }
@@ -546,23 +504,9 @@ definitions {
   cooldown_millis: 5000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_hook" duration: UNTIL_RECOVERY_END start_millis: 0 } }
   effects {
-    at_millis: 0
-    sound {
-      sound_id: "minecraft:item.armor.equip_leather" anchor: CASTER
-      volume { value: 0.5 unit: RATIO } pitch { value: 0.9 unit: RATIO }
-    }
-  }
-  effects {
-    at_millis: 400
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.4 unit: RATIO } pitch { value: 0.9 unit: RATIO }
-    }
-  }
-  effects {
     at_millis: 1050
     sound {
-      sound_id: "minecraft:entity.player.attack.weak" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.hook" anchor: CASTER
       volume { value: 0.6 unit: RATIO } pitch { value: 0.7 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -574,27 +518,6 @@ definitions {
       maximum_targets: 1 cast_target_limit: 1 knockback { value: 0 unit: RATIO }
       can_two_hand: false two_hand_multiplier { value: 1 unit: RATIO } break_shield: true
       last_strike: true durability_base: 2 shield_cooldown_millis: 2000 shield_break_millis: 5000 dedup_group: "hook"
-    }
-  }
-  effects {
-    at_millis: 1050
-    sound {
-      sound_id: "minecraft:entity.player.attack.strong" anchor: TARGET
-      volume { value: 0.9 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
-  effects {
-    at_millis: 1400
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.4 unit: RATIO } pitch { value: 0.9 unit: RATIO }
-    }
-  }
-  effects {
-    at_millis: 2200
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.4 unit: RATIO } pitch { value: 0.85 unit: RATIO }
     }
   }
   presentation {
@@ -647,23 +570,9 @@ definitions {
   cooldown_millis: 5000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_sweep" duration: UNTIL_RECOVERY_END start_millis: 0 } }
   effects {
-    at_millis: 0
-    sound {
-      sound_id: "minecraft:item.armor.equip_leather" anchor: CASTER
-      volume { value: 0.6 unit: RATIO } pitch { value: 0.8 unit: RATIO }
-    }
-  }
-  effects {
-    at_millis: 400
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.4 unit: RATIO } pitch { value: 0.9 unit: RATIO }
-    }
-  }
-  effects {
     at_millis: 1700
     sound {
-      sound_id: "minecraft:entity.player.attack.sweep" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.sweep" anchor: CASTER
       volume { value: 0.7 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -678,16 +587,9 @@ definitions {
     }
   }
   effects {
-    at_millis: 1700
-    sound {
-      sound_id: "minecraft:entity.player.attack.strong" anchor: TARGET
-      volume { value: 0.8 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
-  effects {
     at_millis: 2050
     sound {
-      sound_id: "minecraft:entity.player.attack.sweep" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.sweep" anchor: CASTER
       volume { value: 0.9 unit: RATIO } pitch { value: 0.75 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -699,20 +601,6 @@ definitions {
       maximum_targets: 5 cast_target_limit: 5 knockback { value: 0 unit: RATIO }
       can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO } break_shield: false
       last_strike: true durability_base: 3 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "sweep"
-    }
-  }
-  effects {
-    at_millis: 2050
-    sound {
-      sound_id: "minecraft:entity.player.attack.strong" anchor: TARGET
-      volume { value: 1 unit: RATIO } pitch { value: 0.8 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
-  effects {
-    at_millis: 2650
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.4 unit: RATIO } pitch { value: 0.9 unit: RATIO }
     }
   }
   presentation {
@@ -777,33 +665,12 @@ definitions {
   phases { warmup_millis: 450 active_millis: 1850 recovery_millis: 2050 interruptible_by_damage: false }
   cooldown_millis: 4000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_close" duration: UNTIL_RECOVERY_END start_millis: 0 } }
-  effects {
-    at_millis: 0
-    sound {
-      sound_id: "minecraft:item.armor.equip_leather" anchor: CASTER
-      volume { value: 0.5 unit: RATIO } pitch { value: 0.9 unit: RATIO }
-    }
-  }
   effects { at_millis: 450 impulse { direction: INPUT input_default_direction: BACKWARD speed { value: 3 unit: METERS_PER_SECOND } } }
-  effects {
-    at_millis: 450
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.6 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
   effects { at_millis: 750 impulse { direction: INPUT input_default_direction: BACKWARD speed { value: 3 unit: METERS_PER_SECOND } } }
-  effects {
-    at_millis: 750
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.6 unit: RATIO } pitch { value: 0.95 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
   effects {
     at_millis: 2300
     sound {
-      sound_id: "minecraft:entity.player.attack.weak" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.close" anchor: CASTER
       volume { value: 0.6 unit: RATIO } pitch { value: 0.8 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -815,20 +682,6 @@ definitions {
       maximum_targets: 1 cast_target_limit: 1 knockback { value: 0 unit: RATIO }
       can_two_hand: false two_hand_multiplier { value: 1 unit: RATIO } break_shield: false
       last_strike: true durability_base: 2 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "close" timing { kind: PUNISH punish_multiplier { value: 1.5 unit: RATIO } stagger_millis: 500 }
-    }
-  }
-  effects {
-    at_millis: 2300
-    sound {
-      sound_id: "minecraft:entity.player.attack.strong" anchor: TARGET
-      volume { value: 0.9 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
-  effects {
-    at_millis: 3150
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.4 unit: RATIO } pitch { value: 0.9 unit: RATIO }
     }
   }
   presentation {
@@ -876,25 +729,11 @@ definitions {
   phases { warmup_millis: 800 active_millis: 3450 recovery_millis: 2450 interruptible_by_damage: true }
   cooldown_millis: 8000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_chain" duration: UNTIL_RECOVERY_END start_millis: 0 } }
-  effects {
-    at_millis: 0
-    sound {
-      sound_id: "minecraft:item.armor.equip_leather" anchor: CASTER
-      volume { value: 0.6 unit: RATIO } pitch { value: 0.8 unit: RATIO }
-    }
-  }
   effects { at_millis: 800 impulse { direction: FORWARD speed { value: 2.5 unit: METERS_PER_SECOND } } }
-  effects {
-    at_millis: 800
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.6 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
   effects {
     at_millis: 950
     sound {
-      sound_id: "minecraft:entity.player.attack.sweep" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.chain" anchor: CASTER
       volume { value: 0.7 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -908,25 +747,11 @@ definitions {
       last_strike: false durability_base: 5 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "chain_first"
     }
   }
-  effects {
-    at_millis: 950
-    sound {
-      sound_id: "minecraft:entity.player.attack.strong" anchor: TARGET
-      volume { value: 0.8 unit: RATIO } pitch { value: 0.95 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
   effects { at_millis: 2300 impulse { direction: FORWARD speed { value: 2.5 unit: METERS_PER_SECOND } } }
-  effects {
-    at_millis: 2300
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.6 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
   effects {
     at_millis: 2450
     sound {
-      sound_id: "minecraft:entity.player.attack.sweep" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.chain" anchor: CASTER
       volume { value: 0.7 unit: RATIO } pitch { value: 0.85 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -940,25 +765,11 @@ definitions {
       last_strike: false durability_base: 5 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "chain_second"
     }
   }
-  effects {
-    at_millis: 2450
-    sound {
-      sound_id: "minecraft:entity.player.attack.strong" anchor: TARGET
-      volume { value: 0.9 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
   effects { at_millis: 4100 impulse { direction: FORWARD speed { value: 2.5 unit: METERS_PER_SECOND } } }
-  effects {
-    at_millis: 4100
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.7 unit: RATIO } pitch { value: 0.85 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
   effects {
     at_millis: 4250
     sound {
-      sound_id: "minecraft:entity.player.attack.sweep" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.chain" anchor: CASTER
       volume { value: 0.9 unit: RATIO } pitch { value: 0.75 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -970,20 +781,6 @@ definitions {
       maximum_targets: 1 cast_target_limit: 1 knockback { value: 0 unit: RATIO }
       can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO } break_shield: false
       last_strike: true durability_base: 5 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "chain_third"
-    }
-  }
-  effects {
-    at_millis: 4250
-    sound {
-      sound_id: "minecraft:entity.player.attack.strong" anchor: TARGET
-      volume { value: 1 unit: RATIO } pitch { value: 0.8 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
-  effects {
-    at_millis: 5600
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.4 unit: RATIO } pitch { value: 0.9 unit: RATIO }
     }
   }
   presentation {
@@ -1038,23 +835,9 @@ definitions {
   cooldown_millis: 15000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_finale" duration: UNTIL_RECOVERY_END start_millis: 0 } }
   effects {
-    at_millis: 0
-    sound {
-      sound_id: "minecraft:item.armor.equip_leather" anchor: CASTER
-      volume { value: 0.7 unit: RATIO } pitch { value: 0.7 unit: RATIO }
-    }
-  }
-  effects {
-    at_millis: 850
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.5 unit: RATIO } pitch { value: 0.9 unit: RATIO }
-    }
-  }
-  effects {
     at_millis: 1200
     sound {
-      sound_id: "minecraft:entity.player.attack.weak" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.finale" anchor: CASTER
       volume { value: 0.6 unit: RATIO } pitch { value: 0.8 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -1066,13 +849,6 @@ definitions {
       maximum_targets: 3 cast_target_limit: 6 knockback { value: 0 unit: RATIO }
       can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO } break_shield: false
       last_strike: false durability_base: 8 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "finale_swing"
-    }
-  }
-  effects {
-    at_millis: 1200
-    sound {
-      sound_id: "minecraft:entity.player.attack.strong" anchor: TARGET
-      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -1101,16 +877,9 @@ definitions {
     }
   }
   effects {
-    at_millis: 2750
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.7 unit: RATIO } pitch { value: 0.8 unit: RATIO }
-    }
-  }
-  effects {
     at_millis: 2900
     sound {
-      sound_id: "minecraft:entity.player.attack.sweep" anchor: CASTER
+      sound_id: "meridian_door_breaker:technique.finale" anchor: CASTER
       volume { value: 1 unit: RATIO } pitch { value: 0.6 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
@@ -1126,23 +895,9 @@ definitions {
   }
   effects {
     at_millis: 2900
-    sound {
-      sound_id: "minecraft:entity.player.attack.strong" anchor: TARGET
-      volume { value: 1 unit: RATIO } pitch { value: 0.7 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
-    }
-  }
-  effects {
-    at_millis: 2900
     break_blocks {
       forward_distance { value: 3 unit: METER } width { value: 3 unit: METER }
       block_tags: "meridian_door_breaker:breakable_doors" maximum_doors: 4
-    }
-  }
-  effects {
-    at_millis: 4600
-    sound {
-      sound_id: "minecraft:block.stone.step" anchor: CASTER
-      volume { value: 0.4 unit: RATIO } pitch { value: 0.9 unit: RATIO }
     }
   }
   presentation {

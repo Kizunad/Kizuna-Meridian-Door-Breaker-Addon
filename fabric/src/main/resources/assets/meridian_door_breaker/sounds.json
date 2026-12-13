@@ -1,0 +1,50 @@
+{
+  "technique.knock": {
+    "subtitle": "subtitles.meridian_technique.pool.blade",
+    "sounds": [
+      "meridian_technique:pool/blade/swing_a"
+    ]
+  },
+  "technique.cleave": {
+    "subtitle": "subtitles.meridian_technique.pool.blade",
+    "sounds": [
+      "meridian_technique:pool/blade/swing_b"
+    ]
+  },
+  "technique.ram": {
+    "subtitle": "subtitles.meridian_technique.pool.blade",
+    "sounds": [
+      "meridian_technique:pool/blade/hit_a"
+    ]
+  },
+  "technique.hook": {
+    "subtitle": "subtitles.meridian_technique.pool.blade",
+    "sounds": [
+      "meridian_technique:pool/blade/hit_b"
+    ]
+  },
+  "technique.sweep": {
+    "subtitle": "subtitles.meridian_technique.pool.blade",
+    "sounds": [
+      "meridian_technique:pool/blade/swing_c"
+    ]
+  },
+  "technique.close": {
+    "subtitle": "subtitles.meridian_technique.pool.blade",
+    "sounds": [
+      "meridian_technique:pool/blade/swing_d"
+    ]
+  },
+  "technique.chain": {
+    "subtitle": "subtitles.meridian_technique.pool.blade",
+    "sounds": [
+      "meridian_technique:pool/blade/swing_e"
+    ]
+  },
+  "technique.finale": {
+    "subtitle": "subtitles.meridian_technique.pool.blade",
+    "sounds": [
+      "meridian_technique:pool/blade/hit_c"
+    ]
+  }
+}
