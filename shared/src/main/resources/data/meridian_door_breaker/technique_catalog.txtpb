@@ -165,6 +165,13 @@ definitions {
     }
   }
   effects {
+    at_millis: 0
+    sound {
+      sound_id: "meridian_door_breaker:technique.knock_windup" anchor: CASTER
+      volume { value: 0.6 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
     at_millis: 450
     sound {
       sound_id: "meridian_door_breaker:technique.knock" anchor: CASTER
@@ -332,6 +339,13 @@ definitions {
     presentation { id: "meridian_door_breaker:door_breaker_cleave" duration: UNTIL_RECOVERY_END start_millis: 0 }
   }
   effects {
+    at_millis: 0
+    sound {
+      sound_id: "meridian_door_breaker:technique.cleave_windup" anchor: CASTER
+      volume { value: 0.6 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
     at_millis: 1600
     sound {
       sound_id: "meridian_door_breaker:technique.cleave" anchor: CASTER
@@ -408,6 +422,13 @@ definitions {
   phases { warmup_millis: 800 active_millis: 850 recovery_millis: 2600 interruptible_by_damage: false }
   cooldown_millis: 4000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_ram" duration: UNTIL_RECOVERY_END start_millis: 0 } }
+  effects {
+    at_millis: 0
+    sound {
+      sound_id: "meridian_door_breaker:technique.ram_windup" anchor: CASTER
+      volume { value: 0.6 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
   effects { at_millis: 800 impulse { direction: TOWARD_TARGET speed { value: 3 unit: METERS_PER_SECOND } } }
   effects {
     at_millis: 800
@@ -504,6 +525,13 @@ definitions {
   cooldown_millis: 5000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_hook" duration: UNTIL_RECOVERY_END start_millis: 0 } }
   effects {
+    at_millis: 0
+    sound {
+      sound_id: "meridian_door_breaker:technique.hook_windup" anchor: CASTER
+      volume { value: 0.6 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
     at_millis: 1050
     sound {
       sound_id: "meridian_door_breaker:technique.hook" anchor: CASTER
@@ -569,6 +597,13 @@ definitions {
   phases { warmup_millis: 1700 active_millis: 350 recovery_millis: 1550 interruptible_by_damage: true }
   cooldown_millis: 5000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_sweep" duration: UNTIL_RECOVERY_END start_millis: 0 } }
+  effects {
+    at_millis: 0
+    sound {
+      sound_id: "meridian_door_breaker:technique.sweep_windup" anchor: CASTER
+      volume { value: 0.6 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
   effects {
     at_millis: 1700
     sound {
@@ -665,6 +700,13 @@ definitions {
   phases { warmup_millis: 450 active_millis: 1850 recovery_millis: 2050 interruptible_by_damage: false }
   cooldown_millis: 4000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_close" duration: UNTIL_RECOVERY_END start_millis: 0 } }
+  effects {
+    at_millis: 0
+    sound {
+      sound_id: "meridian_door_breaker:technique.close_windup" anchor: CASTER
+      volume { value: 0.6 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
   effects { at_millis: 450 impulse { direction: INPUT input_default_direction: BACKWARD speed { value: 3 unit: METERS_PER_SECOND } } }
   effects { at_millis: 750 impulse { direction: INPUT input_default_direction: BACKWARD speed { value: 3 unit: METERS_PER_SECOND } } }
   effects {
@@ -729,6 +771,13 @@ definitions {
   phases { warmup_millis: 800 active_millis: 3450 recovery_millis: 2450 interruptible_by_damage: true }
   cooldown_millis: 8000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_chain" duration: UNTIL_RECOVERY_END start_millis: 0 } }
+  effects {
+    at_millis: 0
+    sound {
+      sound_id: "meridian_door_breaker:technique.chain_windup" anchor: CASTER
+      volume { value: 0.6 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
   effects { at_millis: 800 impulse { direction: FORWARD speed { value: 2.5 unit: METERS_PER_SECOND } } }
   effects {
     at_millis: 950
@@ -834,6 +883,13 @@ definitions {
   phases { warmup_millis: 2100 active_millis: 800 recovery_millis: 4150 interruptible_by_damage: true }
   cooldown_millis: 15000
   effects { at_millis: 0 presentation { id: "meridian_door_breaker:door_breaker_finale" duration: UNTIL_RECOVERY_END start_millis: 0 } }
+  effects {
+    at_millis: 0
+    sound {
+      sound_id: "meridian_door_breaker:technique.finale_windup" anchor: CASTER
+      volume { value: 0.6 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
   effects {
     at_millis: 1200
     sound {

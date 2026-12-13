@@ -46,5 +46,53 @@
     "sounds": [
       "meridian_technique:pool/blade/hit_c"
     ]
+  },
+  "technique.knock_windup": {
+    "subtitle": "subtitles.item.armor.equip_leather",
+    "sounds": [
+      "meridian_technique:pool/fist/recover"
+    ]
+  },
+  "technique.cleave_windup": {
+    "subtitle": "subtitles.meridian_technique.pool.breath",
+    "sounds": [
+      "meridian_technique:pool/breath/in_a"
+    ]
+  },
+  "technique.ram_windup": {
+    "subtitle": "subtitles.meridian_technique.pool.breath",
+    "sounds": [
+      "meridian_technique:pool/breath/in_b"
+    ]
+  },
+  "technique.hook_windup": {
+    "subtitle": "subtitles.meridian_technique.pool.blade",
+    "sounds": [
+      "meridian_technique:pool/blade/recover"
+    ]
+  },
+  "technique.sweep_windup": {
+    "subtitle": "subtitles.item.armor.equip_leather",
+    "sounds": [
+      "meridian_technique:pool/palm/recover"
+    ]
+  },
+  "technique.close_windup": {
+    "subtitle": "subtitles.meridian_technique.pool.breath",
+    "sounds": [
+      "meridian_technique:pool/breath/recover"
+    ]
+  },
+  "technique.chain_windup": {
+    "subtitle": "subtitles.meridian_technique.pool.blade",
+    "sounds": [
+      "meridian_technique:pool/sword/recover"
+    ]
+  },
+  "technique.finale_windup": {
+    "subtitle": "subtitles.meridian_technique.pool.breath",
+    "sounds": [
+      "meridian_technique:pool/breath/out_b"
+    ]
   }
 }
