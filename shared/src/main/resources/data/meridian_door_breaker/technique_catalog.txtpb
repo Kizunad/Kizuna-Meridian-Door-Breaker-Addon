@@ -98,7 +98,7 @@ volumes {
 volumes {
   id: "meridian_door_breaker:middle"
   book_id: "meridian_door_breaker:door_breaker"
-  display_name: "破门斩·中卷·铁门"
+  display_name: "破门斩·中卷·破阵"
   techniques { id: "meridian_door_breaker:hook" version: 1 }
   techniques { id: "meridian_door_breaker:sweep" version: 1 }
   techniques { id: "meridian_door_breaker:close" version: 1 }
