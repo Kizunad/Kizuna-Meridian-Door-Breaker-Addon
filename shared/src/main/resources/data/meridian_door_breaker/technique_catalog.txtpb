@@ -361,6 +361,7 @@ definitions {
       knockback { value: 0 unit: RATIO } can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO }
       break_shield: false last_strike: true durability_base: 3
       shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "cleave"
+      placement { main: "arms" low: "torso" high: "head" }
     }
   }
   effects {
@@ -405,6 +406,12 @@ definitions {
   slots {
     id: "leg_muscles" module: TISSUE tags: "human:leg_muscle"
     minimum_count: 6 maximum_count: 6
+  }
+  body_scaling {
+    slot_ids: "leg_muscles"
+    ability: STRENGTH
+    minimum { value: 0.8 unit: RATIO }
+    maximum { value: 1.3 unit: RATIO }
   }
   cost {
     qi {
@@ -458,9 +465,10 @@ definitions {
     weapon_strike {
       shape: SINGLE_TARGET distance { value: 3 unit: METER } angle { value: 60 unit: DEGREE }
       facing_offset { value: 0 unit: DEGREE } multiplier { value: 1.8 unit: RATIO }
-      maximum_targets: 1 cast_target_limit: 1 knockback { value: 1 unit: RATIO }
+      maximum_targets: 1 cast_target_limit: 1 knockback { value: 0 unit: RATIO }
       can_two_hand: false two_hand_multiplier { value: 1 unit: RATIO } break_shield: false
       last_strike: true durability_base: 2 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "ram"
+      shove { kind: SHOVE_PUSH distance { value: 1 unit: METER } }
     }
   }
   effects {
@@ -512,6 +520,13 @@ definitions {
     id: "hand_meridians" module: MERIDIAN tags: "human:hand_meridian"
     minimum_count: 2 maximum_count: 6 require_opened: true
   }
+  slots { id: "arm_muscles" module: TISSUE tags: "human:arm_muscle" minimum_count: 1 maximum_count: 6 }
+  body_scaling {
+    slot_ids: "arm_muscles"
+    ability: STRENGTH
+    minimum { value: 0.8 unit: RATIO }
+    maximum { value: 1.3 unit: RATIO }
+  }
   cost {
     qi {
       slot_id: "hand_meridians"
@@ -546,6 +561,7 @@ definitions {
       maximum_targets: 1 cast_target_limit: 1 knockback { value: 0 unit: RATIO }
       can_two_hand: false two_hand_multiplier { value: 1 unit: RATIO } break_shield: true
       last_strike: true durability_base: 2 shield_cooldown_millis: 2000 shield_break_millis: 5000 dedup_group: "hook"
+      shove { kind: SHOVE_PULL distance { value: 1 unit: METER } }
     }
   }
   presentation {
@@ -619,6 +635,7 @@ definitions {
       maximum_targets: 5 cast_target_limit: 5 knockback { value: 0 unit: RATIO }
       can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO } break_shield: false
       last_strike: false durability_base: 3 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "sweep"
+      placement { main: "legs" high: "torso" }
     }
   }
   effects {
@@ -636,6 +653,7 @@ definitions {
       maximum_targets: 5 cast_target_limit: 5 knockback { value: 0 unit: RATIO }
       can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO } break_shield: false
       last_strike: true durability_base: 3 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "sweep"
+      placement { main: "legs" high: "torso" }
     }
   }
   presentation {
@@ -794,6 +812,10 @@ definitions {
       maximum_targets: 1 cast_target_limit: 1 knockback { value: 0 unit: RATIO }
       can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO } break_shield: false
       last_strike: false durability_base: 5 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "chain_first"
+      exploit {
+        any { state: EXPLOIT_SHIELD_DOWN }
+        unblockable: true
+      }
     }
   }
   effects { at_millis: 2300 impulse { direction: FORWARD speed { value: 2.5 unit: METERS_PER_SECOND } } }
@@ -812,6 +834,10 @@ definitions {
       maximum_targets: 1 cast_target_limit: 1 knockback { value: 0 unit: RATIO }
       can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO } break_shield: false
       last_strike: false durability_base: 5 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "chain_second"
+      exploit {
+        any { state: EXPLOIT_SHIELD_DOWN }
+        unblockable: true
+      }
     }
   }
   effects { at_millis: 4100 impulse { direction: FORWARD speed { value: 2.5 unit: METERS_PER_SECOND } } }
@@ -830,6 +856,10 @@ definitions {
       maximum_targets: 1 cast_target_limit: 1 knockback { value: 0 unit: RATIO }
       can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO } break_shield: false
       last_strike: true durability_base: 5 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "chain_third"
+      exploit {
+        any { state: EXPLOIT_SHIELD_DOWN }
+        unblockable: true
+      }
     }
   }
   presentation {
@@ -866,6 +896,12 @@ definitions {
   slots {
     id: "leg_muscles" module: TISSUE tags: "human:leg_muscle"
     minimum_count: 6 maximum_count: 6
+  }
+  body_scaling {
+    slot_ids: "leg_muscles"
+    ability: STRENGTH
+    minimum { value: 0.8 unit: RATIO }
+    maximum { value: 1.3 unit: RATIO }
   }
   cost {
     qi {
@@ -947,6 +983,7 @@ definitions {
       maximum_targets: 6 cast_target_limit: 6 knockback { value: 0 unit: RATIO }
       can_two_hand: true two_hand_multiplier { value: 1.2 unit: RATIO } break_shield: false
       last_strike: true durability_base: 8 shield_cooldown_millis: 0 shield_break_millis: 0 dedup_group: "finale"
+      shove { kind: SHOVE_PUSH distance { value: 1 unit: METER } }
     }
   }
   effects {
