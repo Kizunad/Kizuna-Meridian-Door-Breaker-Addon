@@ -87,6 +87,7 @@ books {
 
 volumes {
   id: "meridian_door_breaker:upper"
+  draw_pool: true
   book_id: "meridian_door_breaker:door_breaker"
   display_name: "破门斩·上卷·木门"
   techniques { id: "meridian_door_breaker:knock" version: 1 }
@@ -97,6 +98,7 @@ volumes {
 }
 volumes {
   id: "meridian_door_breaker:middle"
+  draw_pool: true
   book_id: "meridian_door_breaker:door_breaker"
   display_name: "破门斩·中卷·破阵"
   techniques { id: "meridian_door_breaker:hook" version: 1 }
