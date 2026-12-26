@@ -11,6 +11,8 @@ dependencies {
     implementation('dev.kizuna.meridian.technique:fabric') { transitive = false }
     // 功法 Fabric 硬依赖 Framework 的 meridian_framework 模组；上一行只取功法模块本身，所以运行时单独装入。
     runtimeOnly 'dev.kizuna.meridian:fabric'
+    // 通用音效库：目录引用它的声音，功法 Fabric 也硬依赖它。
+    runtimeOnly 'dev.kizuna.meridian.sounds:kizuna-meridian-sounds'
 }
 
 processResources {

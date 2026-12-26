@@ -206,8 +206,8 @@ definitions {
   effects {
     at_millis: 450
     sound {
-      sound_id: "minecraft:entity.player.attack.knockback" anchor: TARGET
-      volume { value: 0.7 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+      sound_id: "meridian_sounds:hit.flesh.blunt" anchor: TARGET
+      volume { value: 0.7 unit: RATIO } pitch { value: 1.08 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -243,8 +243,8 @@ definitions {
   effects {
     at_millis: 800
     sound {
-      sound_id: "minecraft:entity.player.attack.knockback" anchor: TARGET
-      volume { value: 0.7 unit: RATIO } pitch { value: 0.9 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+      sound_id: "meridian_sounds:hit.flesh.blunt" anchor: TARGET
+      volume { value: 0.7 unit: RATIO } pitch { value: 1.08 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -280,8 +280,8 @@ definitions {
   effects {
     at_millis: 1250
     sound {
-      sound_id: "minecraft:entity.player.attack.knockback" anchor: TARGET
-      volume { value: 1 unit: RATIO } pitch { value: 0.6 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+      sound_id: "meridian_sounds:hit.flesh.blunt" anchor: TARGET
+      volume { value: 1 unit: RATIO } pitch { value: 0.88 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   presentation {
@@ -476,8 +476,8 @@ definitions {
   effects {
     at_millis: 1650
     sound {
-      sound_id: "minecraft:entity.player.attack.knockback" anchor: TARGET
-      volume { value: 1 unit: RATIO } pitch { value: 0.55 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+      sound_id: "meridian_sounds:form.door_breaker.ram_hit" anchor: TARGET
+      volume { value: 1 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -966,8 +966,8 @@ definitions {
   effects {
     at_millis: 2100
     sound {
-      sound_id: "minecraft:entity.rabbit.jump" anchor: CASTER
-      volume { value: 1 unit: RATIO } pitch { value: 0.55 unit: RATIO }
+      sound_id: "meridian_sounds:move.cloth.flap" anchor: CASTER
+      volume { value: 1 unit: RATIO } pitch { value: 1 unit: RATIO }
     }
   }
   effects {

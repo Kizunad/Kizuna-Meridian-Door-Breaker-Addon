@@ -83,13 +83,13 @@ BlockItem 清单并把清单写到 `gametest/build/block-items.json`。新增模
 - 破门、万门一斩的劈门仍用原版方块破坏声；破盾打掉盾牌时由原版播放盾牌碎裂声。
 - 带 ± 的音调每次播放在该范围内随机。
 
-| 式 | 时刻 ms | 声音（`minecraft:`） | 音量 | 音调 | 锚点 | 用途 |
+| 式 | 时刻 ms | 声音（没写命名空间的是 `minecraft:`） | 音量 | 音调 | 锚点 | 用途 |
 |---|---:|---|---:|---|---|---|
 | 叩门 | 0 | `item.armor.equip_leather` | 0.5 | 0.9 | CASTER | 起手提器 |
 | 叩门 | 450 / 800 | `entity.player.attack.weak` | 0.5 | 0.8 ±0.05 | CASTER | 挥风 |
-| 叩门 | 450 / 800 | `entity.player.attack.knockback` | 0.7 | 0.9 ±0.05 | TARGET | 前两下轻敲 |
+| 叩门 | 450 / 800 | `meridian_sounds:hit.flesh.blunt` | 0.7 | 1.08 ±0.05 | TARGET | 前两下轻敲 |
 | 叩门 | 1250 | `entity.player.attack.weak` | 0.6 | 0.7 ±0.05 | CASTER | 挥风 |
-| 叩门 | 1250 | `entity.player.attack.knockback` | 1 | 0.6 ±0.05 | TARGET | 末一下重敲 |
+| 叩门 | 1250 | `meridian_sounds:hit.flesh.blunt` | 1 | 0.88 ±0.05 | TARGET | 末一下重敲 |
 | 破门 | 0 | `item.armor.equip_leather` | 0.6 | 0.8 | CASTER | 举斧 |
 | 破门 | 450 | `block.stone.step` | 0.5 | 0.9 | CASTER | 踏步 |
 | 破门 | 1600 | `entity.player.attack.sweep` | 0.8 | 0.7 ±0.05 | CASTER | 劈风 |
@@ -97,7 +97,7 @@ BlockItem 清单并把清单写到 `gametest/build/block-items.json`。新增模
 | 破门 | 2900 | `block.stone.step` | 0.4 | 0.9 | CASTER | 收步 |
 | 撞门 | 0 | `item.armor.equip_leather` | 0.5 | 0.8 | CASTER | 起手 |
 | 撞门 | 800 / 1050 / 1300 | `block.stone.step` | 0.7 | 0.8 / 0.85 / 0.9 ±0.05 | CASTER | 三步冲刺 |
-| 撞门 | 1650 | `entity.player.attack.knockback` | 1 | 0.55 ±0.05 | TARGET | 肩撞 |
+| 撞门 | 1650 | `meridian_sounds:form.door_breaker.ram_hit` | 1 | 1 ±0.05 | TARGET | 肩撞 |
 | 撞门 | 2900 | `block.stone.step` | 0.4 | 0.9 | CASTER | 收步 |
 | 破盾 | 0 | `item.armor.equip_leather` | 0.5 | 0.9 | CASTER | 起手 |
 | 破盾 | 400 | `block.stone.step` | 0.4 | 0.9 | CASTER | 踏步 |
@@ -125,7 +125,7 @@ BlockItem 清单并把清单写到 `gametest/build/block-items.json`。新增模
 | 万门一斩 | 850 | `block.stone.step` | 0.5 | 0.9 | CASTER | 踏步 |
 | 万门一斩 | 1200 | `entity.player.attack.weak` | 0.6 | 0.8 ±0.05 | CASTER | 前荡挥风 |
 | 万门一斩 | 1200 | `entity.player.attack.strong` | 0.7 | 1 ±0.05 | TARGET | 前荡命中 |
-| 万门一斩 | 2100 | `entity.rabbit.jump` | 1 | 0.55 | CASTER | 跃起 |
+| 万门一斩 | 2100 | `meridian_sounds:move.cloth.flap` | 1 | 1 | CASTER | 跃起 |
 | 万门一斩 | 2750 | `block.stone.step` | 0.7 | 0.8 | CASTER | 落地 |
 | 万门一斩 | 2900 | `entity.player.attack.sweep` | 1 | 0.6 ±0.05 | CASTER | 重劈劈风 |
 | 万门一斩 | 2900 | `entity.player.attack.strong` | 1 | 0.7 ±0.05 | TARGET | 重劈命中 |
